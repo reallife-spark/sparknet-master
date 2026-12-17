@@ -1,0 +1,22 @@
+# Overlay-only development forge for the SparkNet Master role.
+# Bound exclusively to the Master overlay address; no authority-plane mounts.
+services:
+  gitea:
+    image: gitea/gitea:${GITEA_TAG:-28.1.0}
+    container_name: sparknet-master-gitea
+    restart: unless-stopped
+    ports:
+      - "10.100.0.1:4230:3000"
+    volumes:
+      - sparknet-master-gitea-data:/data
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__server__ROOT_URL: "http://10.100.0.1:4230/"
+      GITEA__server__SSH_DOMAIN: "10.100.0.1"
+      GITEA__server__START_SSH_SERVER: "false"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+
+volumes:
+  sparknet-master-gitea-data:

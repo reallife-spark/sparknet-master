@@ -1,0 +1,10 @@
+{
+  "service": "git-forge",
+  "bind": "10.100.0.1:4230",
+  "public": false,
+  "container": "sparknet-master-gitea",
+  "system_unit": "sparknet-master-gitea.service",
+  "volume": "sparknet-master-gitea-data",
+  "mounts": [],
+  "notes": "Overlay-only Gitea for the Master role. No signer socket, operational key, Docker socket, role vault or Home vault is mounted. SSH and registration are disabled. Port 4220 read-only git-daemon stays unchanged in this phase."
+}

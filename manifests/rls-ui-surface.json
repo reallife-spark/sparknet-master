@@ -1,0 +1,38 @@
+{
+  "service": "sparknet-master-rls-ui",
+  "role": "peer",
+  "separate_from": "home-system-rls-ui",
+  "bind": "127.0.0.1:8787",
+  "public": false,
+  "auth": "required-master-controlled",
+  "data_scope_allowlist": [
+    "gitea-accounts-orgs-repos-issues-metadata",
+    "sparknet-peer-inventory-health-registry-metadata",
+    "master-node-operational-status"
+  ],
+  "data_scope_deny": [
+    "authority-plane-secrets",
+    "signer-sockets",
+    "private-keys",
+    "raw-home-vault-secrets",
+    "docker-socket",
+    "role-vault-authority-mounts",
+    "home-vault-authority-mounts"
+  ],
+  "gitea": {
+    "endpoint": "http://10.100.0.1:4230",
+    "mode": "master-canonical-all-accounts",
+    "access": "master-controlled-audited"
+  },
+  "ai": {
+    "mode": "master-local-or-declared-model-route",
+    "local_only_default": true
+  },
+  "voice": {
+    "enabled": false,
+    "piperUrl": "http://127.0.0.1:8790",
+    "capability": "voice",
+    "fallback": "browser-speech-synthesis-or-none"
+  },
+  "notes": "Draft separate SparkNet master rls-ui surface. Role is peer; authority comes from the signed cluster trust root, not this deployment manifest. No public bind, no unauthenticated access, no authority-plane mounts. Implementation/operator evidence required."
+}

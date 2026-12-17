@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "contract": "peer-repo-registry",
+  "description": "Draft master view of peer-local repos registered against master-hosted Gitea. Records provenance/pointers only; no secrets; no authority grants.",
+  "repos": []
+}

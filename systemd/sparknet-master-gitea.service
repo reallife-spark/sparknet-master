@@ -1,0 +1,18 @@
+# The Master-only overlay forge. It starts after the overlay anchor and Docker;
+# it carries no signer socket, operational key, role vault or Home vault mount.
+[Unit]
+Description=sparknet-master-gitea overlay-only Gitea forge (10.100.0.1:4230)
+After=docker.service
+After=sparknet-master-wireguard-anchor.service
+Wants=sparknet-master-wireguard-anchor.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/sparknet/master-node
+ExecStart=/usr/bin/docker compose -f configs/gitea/docker-compose.gitea.yml up
+ExecStop=/usr/bin/docker compose -f configs/gitea/docker-compose.gitea.yml down
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
